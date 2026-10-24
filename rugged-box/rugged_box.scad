@@ -208,14 +208,14 @@ module hl_rib_profile(kind, T, chamfer_off, hole_d) {
     }
 }
 
-// Extended outer part of the box hinge knuckle with its 45° support.
-module hinge_support_profile(T, hole_d) {
+// Hinge knuckle with its 45° support down to the wall at offset `foot`.
+module hinge_support_profile(T, hole_d, foot = c) {
     r = HingeOuterDiameter / 2;
     tp = [hinge_o + r * cos(45), T - r * sin(45)];
     difference() {
         union() {
             translate([hinge_o, T]) circle(r = r);
-            polygon([tp, [c, tp[1] - (tp[0] - c)], [c, T - LipHeight],
+            polygon([tp, [foot, tp[1] - (tp[0] - foot)], [foot, T - LipHeight],
                      [o_lip, T - LipHeight], [o_lip, T], [hinge_o, T]]);
         }
         translate([hinge_o, T]) circle(d = hole_d);
@@ -256,12 +256,9 @@ module lid() {
         on_x_wall(y_out - rw, y_out) hl_rib_profile("latch", T_lid, LidLatchRibChamferOffset, clear_d);
         on_x_wall(y_in, y_in + rw) hl_rib_profile("latch", T_lid, LidLatchRibChamferOffset, ScrewThreadDiameter);
         mirror([1, 0, 0]) {
-            // center knuckle between the box knuckles + its support rib
+            // center knuckle between the box knuckles with its 45° support + its support rib
             on_x_wall(y_mid - lid_knuckle_w / 2, y_mid + lid_knuckle_w / 2)
-                translate([hinge_o, T_lid]) difference() {
-                    circle(d = HingeOuterDiameter);
-                    circle(d = clear_d);
-                }
+                hinge_support_profile(T_lid, clear_d, o_wall);
             on_x_wall(y_mid - rw / 2, y_mid + rw / 2)
                 hl_rib_profile("hinge", T_lid, LidHingeRibChamferOffset, clear_d);
         }
