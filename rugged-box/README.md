@@ -1,5 +1,9 @@
 # Rugged Box (parametric, OpenSCAD)
 
+> [!WARNING]
+> **Not print-tested yet.** This model has only been checked in OpenSCAD.
+> Fit, clearances and tolerances may need adjusting. Feedback welcome.
+
 ![Preview](preview.png)
 
 An OpenSCAD version of

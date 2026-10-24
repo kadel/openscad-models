@@ -186,21 +186,24 @@ module side_rib_profile(T) {
 module hl_rib_profile(kind, T, chamfer_off, hole_d) {
     hole_pos = kind == "hinge" ? [hinge_o, T] : [latch_hole_o, T - LatchDistance / 2];
     R = LatchRibTopRadius;
+    // the outer part also fills under the inner rib's bottom chamfer, so a big chamfer
+    // that ends below the bed (short lids) leaves no notch between the two
+    rb = RibBottomChamfer;
     difference() {
         union() {
             side_rib_profile(T);
             intersection() {
                 if (kind == "hinge")
-                    polygon([[o_lip, 0], [o_out - HingeLatchRibBottomChamfer, 0],
-                             [o_out, HingeLatchRibBottomChamfer], [o_out, T], [o_lip, T]]);
+                    polygon([[o_lip - rb, 0], [o_out - HingeLatchRibBottomChamfer, 0],
+                             [o_out, HingeLatchRibBottomChamfer], [o_out, T], [o_lip, T], [o_lip, rb]]);
                 else
                     polygon(concat(
-                        [[o_lip, 0], [o_out - HingeLatchRibBottomChamfer, 0],
+                        [[o_lip - rb, 0], [o_out - HingeLatchRibBottomChamfer, 0],
                          [o_out, HingeLatchRibBottomChamfer]],
                         [for (a = [0 : 5 : 90]) [o_out - R + R * cos(a), T - R + R * sin(a)]],
-                        [[o_lip, T]]));
-                polygon([[o_lip, T - chamfer_off - (o_out - o_lip)], [o_out, T - chamfer_off],
-                         [o_out, T + 1], [o_lip, T + 1]]);
+                        [[o_lip, T], [o_lip, rb]]));
+                polygon([[o_lip - rb, T - chamfer_off - (o_out - o_lip + rb)], [o_out, T - chamfer_off],
+                         [o_out, T + 1], [o_lip - rb, T + 1]]);
             }
             if (kind == "hinge") translate([hinge_o, T]) circle(d = HingeOuterDiameter);
         }
