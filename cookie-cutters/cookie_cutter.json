@@ -1,0 +1,16 @@
+{
+    "fileFormatVersion": "1",
+    "parameterSets": {
+        "New set 1": {
+            "edge_thickness": "0.40000000000000002",
+            "fillet_radius": "1",
+            "flange_thickness": "1.6000000000000001",
+            "flange_width": "4",
+            "height": "15",
+            "shape": "circle",
+            "size": "33",
+            "taper_height": "3",
+            "wall_thickness": "1.2"
+        }
+    }
+}
