@@ -1,0 +1,15 @@
+{
+    "fileFormatVersion": "1",
+    "parameterSets": {
+        "New set 1": {
+            "bit_offset": "-1",
+            "bit_pitch": "21.333300000000001",
+            "label_font": "Liberation Sans:style=Bold",
+            "label_height": "0.5",
+            "label_size": "4",
+            "show_labels": "true",
+            "slot_clearance": "1",
+            "slot_depth": "12"
+        }
+    }
+}
